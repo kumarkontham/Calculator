@@ -1,0 +1,85 @@
+<html>
+	<head>
+	<title>Calculator</title>
+	<meta charset="UTF-8">
+	<link rel="stylesheet" href="cal.css">
+	</head>
+<body>
+<header class="hea">
+<h2>Basic Calculator</h2>
+</header>
+<article class="art">
+<p class="arth">Mathematical Operations </p>
+<span class="des">We are using this page perform Mathematical calculations like ("%","*","-","+")</span>
+</article>
+<div class="main">
+	<div class="calculator">
+	<input type="text" class="display" diasabled>
+<div>
+	<div class="row">
+		<button value="AC" class="b2">AC</button>
+		<button value="del" class="operator">&#x21e6;</button>
+		<button value="%" class="operator">%</button>
+		<button value="/" class="operator">/</button>
+	</div>
+	<div class="row">
+		<button value="7">7</button>
+		<button value="8">8</button>
+		<button value="9">9</button>
+		<button value="+" class="operator">+</button>
+	</div>
+	<div class="row">
+		<button value="4">4</button>
+		<button value="5">5</button>
+		<button value="6">6</button>
+		<button value="-" class="operator">-</button>
+	</div>
+	<div class="row">
+		<button value="1">1</button>
+		<button value="2">2</button>
+		<button value="3">3</button>
+		<button value="*" class="operator">&#xd7;</button>
+	</div>
+	<div class="row">
+		<button value="00">00</button>
+		<button value="0">0</button>
+		<button value=".">.</button>
+		<button class="b1" value="=">=</button>
+	</div>
+</div>
+</div>
+</div>
+<footer class="footer">
+
+<span>&copy; 2024 |&nbsp;All rights reserved</span>
+</footer>
+<script>
+	const bts=document.querySelectorAll("button");
+	const tb=document.querySelector(".display");
+	bts.forEach(function(bt){
+					bt.addEventListener("click",calculate);
+					});
+		function calculate(bt)
+		{
+			const cbv=bt.target.value;
+			if(cbv==="AC"){
+				tb.value="";
+				}
+			else if(cbv==="=")
+			{
+				if(tb.value!=="")
+				{
+				tb.value=eval(tb.value)
+				}
+			}
+			else if (cbv==="del")
+			{
+			tb.value=tb.value.slice(0,-1);
+			}
+			else{tb.value=tb.value+cbv
+			}
+		}
+</script>
+
+</body>
+</html>
